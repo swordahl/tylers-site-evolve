@@ -577,3 +577,40 @@ MOBILE
     }
 
 }
+/* MOBILE ONLY — LOCK SHOP TO SCREEN */
+
+@media screen and (max-width: 900px) {
+
+    html,
+    body.shop-page {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .shop-list {
+        position: relative !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .shop-item {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        align-items: center !important;
+    }
+
+    .shop-image {
+        display: block !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: 100% !important;
+    }
+}
