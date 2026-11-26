@@ -407,3 +407,90 @@ MOBILE
         letter-spacing: 3px;
     }
 }
+
+/* =========================
+MOBILE HORIZONTAL OVERFLOW FIX
+========================= */
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body.shop-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    position: relative;
+}
+
+/* Keep all shop elements inside viewport */
+
+.shop-page *,
+.shop-page *::before,
+.shop-page *::after {
+    box-sizing: border-box;
+}
+
+.shop-list {
+    width: 100%;
+    max-width: 1400px;
+    overflow-x: clip;
+}
+
+.shop-item {
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+}
+
+.shop-image {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* =========================
+MOBILE VIEWPORT
+========================= */
+
+@media (max-width: 900px) {
+
+    .archive-header {
+        width: 100%;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+    }
+
+    .shop-list {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .shop-item {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .shop-image {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .shop-title,
+    .shop-stats,
+    .shop-description {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .acquire-button {
+        max-width: 100%;
+    }
+
+}
