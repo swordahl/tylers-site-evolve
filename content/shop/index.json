@@ -7,6 +7,17 @@
       "desc": "1 of 1 bag",
       "price": 100,
       "stripe": "https://buy.stripe.com/bJecN4cBl5Zva1E7fG77O06"
+    },
+    {
+      "name": "PolkaMarch",
+      "stats": "1 of 1",
+      "desc": "Hat, Bag",
+      "price": 100,
+      "stripe": "https://buy.stripe.com/eVq3cufNxfA50r4arS77O08",
+      "image": "/assets/uploads/25eef75c-b904-470a-b8dd-06136eb389ef.jpg",
+      "gallery": [
+        "/assets/uploads/ebe81907-1c95-4ad9-af2f-9168f1c66f93-cutout.png"
+      ]
     }
   ]
 }
