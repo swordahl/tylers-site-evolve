@@ -103,6 +103,18 @@
           "src": "/assets/uploads/screenshot-2026-11-18-at-7.51.40 pm.png"
         }
       ]
+    },
+    {
+      "pg": 7,
+      "blocks": [
+        {
+          "type": "image",
+          "side": "right",
+          "src": "/assets/uploads/img_5731.heic",
+          "text": "verr member Princeyy",
+          "caption": "S"
+        }
+      ]
     }
   ]
 }
