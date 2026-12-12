@@ -1,3 +1,4 @@
+
 backend:
   name: git-gateway
   branch: main
@@ -77,8 +78,20 @@ collections:
             widget: "list"
             fields:
               - { label: "Item Name", name: "name", widget: "string" }
-              - { label: "Item Image", name: "image", widget: "image" }
+
+              - { label: "Main Image", name: "image", widget: "image" }
+
+              - label: "Additional Images"
+                name: "gallery"
+                widget: "list"
+                required: false
+                field:
+                  label: "Gallery Image"
+                  name: "image"
+                  widget: "image"
+
               - { label: "Stats", name: "stats", widget: "text" }
               - { label: "Description", name: "desc", widget: "text" }
               - { label: "Price (USD)", name: "price", widget: "number" }
               - { label: "Checkout Link (Stripe)", name: "stripe", widget: "string", required: false }
+
