@@ -1,3 +1,4 @@
+
 const params = new URLSearchParams(window.location.search);
 const editMode = params.get("edit") === "true";
 
@@ -53,6 +54,107 @@ async function loadShop() {
 }
 
 loadShop();
+
+
+/* ============================= */
+/* IMAGE GALLERY */
+/* ============================= */
+
+let galleryImages = [];
+let galleryIndex = 0;
+
+function openGallery(images) {
+
+    galleryImages = images.filter(Boolean);
+    galleryIndex = 0;
+
+    if (!galleryImages.length) return;
+
+    let viewer = document.getElementById("shopGallery");
+
+    if (!viewer) {
+
+        viewer = document.createElement("div");
+        viewer.id = "shopGallery";
+
+        viewer.style.cssText = `
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.95);
+            z-index:999999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        `;
+
+        viewer.innerHTML = `
+            <button id="galleryClose" style="position:absolute;top:20px;right:25px;color:white;background:none;border:none;font-size:36px;cursor:pointer;">&times;</button>
+            <button id="galleryPrev" style="position:absolute;left:20px;color:white;background:none;border:none;font-size:36px;cursor:pointer;">&#10094;</button>
+            <img id="galleryImage" style="max-width:90vw;max-height:85vh;object-fit:contain;">
+            <button id="galleryNext" style="position:absolute;right:20px;color:white;background:none;border:none;font-size:36px;cursor:pointer;">&#10095;</button>
+            <div id="galleryCount" style="position:absolute;bottom:20px;color:white;font-size:13px;"></div>
+        `;
+
+        document.body.appendChild(viewer);
+
+        document.getElementById("galleryClose").onclick = closeGallery;
+        document.getElementById("galleryPrev").onclick = () => changeGallery(-1);
+        document.getElementById("galleryNext").onclick = () => changeGallery(1);
+
+        viewer.onclick = (e) => {
+            if (e.target === viewer) closeGallery();
+        };
+
+    }
+
+    viewer.style.display = "flex";
+
+    updateGallery();
+}
+
+function updateGallery() {
+
+    const viewer = document.getElementById("shopGallery");
+
+    viewer.querySelector("#galleryImage").src = galleryImages[galleryIndex];
+
+    viewer.querySelector("#galleryCount").textContent =
+        `${galleryIndex + 1} / ${galleryImages.length}`;
+
+    viewer.querySelector("#galleryPrev").style.display =
+        galleryImages.length > 1 ? "block" : "none";
+
+    viewer.querySelector("#galleryNext").style.display =
+        galleryImages.length > 1 ? "block" : "none";
+}
+
+function changeGallery(direction) {
+
+    galleryIndex =
+        (galleryIndex + direction + galleryImages.length)
+        % galleryImages.length;
+
+    updateGallery();
+}
+
+function closeGallery() {
+
+    const viewer = document.getElementById("shopGallery");
+
+    if (viewer) viewer.style.display = "none";
+}
+
+document.addEventListener("keydown", (e) => {
+
+    const viewer = document.getElementById("shopGallery");
+
+    if (!viewer || viewer.style.display === "none") return;
+
+    if (e.key === "Escape") closeGallery();
+    if (e.key === "ArrowRight") changeGallery(1);
+    if (e.key === "ArrowLeft") changeGallery(-1);
+
+});
 
 
 /* ============================= */
@@ -176,6 +278,22 @@ function renderShop() {
             };
 
         }
+
+
+        /* ============================= */
+        /* IMAGE CLICK */
+        /* ============================= */
+
+        image.onclick = () => {
+
+            const images = [
+                item.image,
+                ...(Array.isArray(item.images) ? item.images : [])
+            ];
+
+            openGallery(images);
+
+        };
 
         shop.appendChild(article);
 
