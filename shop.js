@@ -288,7 +288,7 @@ function renderShop() {
 
             const images = [
                 item.image,
-                ...(Array.isArray(item.images) ? item.images : [])
+                ...(Array.isArray(item.gallery) ? item.gallery : [])
             ];
 
             openGallery(images);
@@ -323,3 +323,4 @@ window.addEventListener("scroll", () => {
     }
 
 });
+
