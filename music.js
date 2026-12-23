@@ -561,3 +561,62 @@ function drawVisualizer() {
 // ========================================
 
 loadTracks();
+
+// ========================================
+// CRYSTAL GRAPHICS & MATCHING TEXTURES
+// ========================================
+
+const CRYSTAL_PATH = "/assets/crystal-assets/";
+
+function getCrystalNumber(track) {
+  return String(
+    (hashString(track.id) % 10) + 1
+  ).padStart(2, "0");
+}
+
+function createGem(track) {
+  const number = getCrystalNumber(track);
+
+  return `
+    <img
+      class="track-gem"
+      src="${CRYSTAL_PATH}gems/gem-${number}.png"
+      alt=""
+      draggable="false"
+    />
+  `;
+}
+
+function applyCrystalTextures() {
+  document.querySelectorAll(".track-row").forEach(row => {
+    const track = TRACKS.find(
+      t => t.id === row.dataset.trackId
+    );
+
+    if (!track) return;
+
+    const number = getCrystalNumber(track);
+
+    row.style.setProperty(
+      "--track-crystal",
+      `url("${CRYSTAL_PATH}textures/crystal-${number}.webp")`
+    );
+  });
+
+  if (activeTrack) {
+    const number = getCrystalNumber(activeTrack);
+
+    document.body.style.setProperty(
+      "--active-crystal",
+      `url("${CRYSTAL_PATH}textures/crystal-${number}.webp")`
+    );
+  }
+}
+
+const crystalObserver = new MutationObserver(
+  applyCrystalTextures
+);
+
+crystalObserver.observe(trackList, {
+  childList: true
+});
