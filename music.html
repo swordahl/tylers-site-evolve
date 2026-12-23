@@ -4,32 +4,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chromasone — Swordahl</title>
+
+  <title>Archived Music — Swordahl</title>
+
   <link rel="stylesheet" href="/music.css" />
 </head>
 
 <body class="chromasone">
 
-  <!-- Background -->
+  <!-- Green Glitch Background -->
   <div class="music-background"></div>
   <div class="background-shade"></div>
   <div class="crt-overlay"></div>
 
   <!-- Header -->
   <header class="music-header">
+
     <a href="/index.html" class="site-logo">
-      CHROMASONE
+      ARCHIVED MUSIC
     </a>
-    <span class="japanese-logo">クロマソーン</span>
+
     <div class="header-line"></div>
+
   </header>
 
+  <!-- Main Music Interface -->
   <main class="music-layout">
 
-    <!-- Gem Search -->
+    <!-- Crystal Search -->
     <aside class="music-sidebar">
+
       <div class="gem-search">
+
         <span class="search-icon">⌕</span>
+
         <input
           id="trackSearch"
           type="search"
@@ -37,74 +45,105 @@
           autocomplete="off"
           aria-label="Search tracks"
         />
+
       </div>
+
     </aside>
 
     <!-- Music Bulletin -->
     <section class="music-bulletin">
 
       <div class="bulletin-header">
+
         <div>
           <h1>Music Bulletin</h1>
-          <span class="japanese-label">
-            ミュージック掲示
-          </span>
         </div>
 
-        <!-- Year Selector -->
+        <!-- Crystal Year Selector -->
         <div class="year-selector">
-          <button id="prevYear" aria-label="Previous year">◀</button>
 
-          <select id="yearSelect" aria-label="Release year">
+          <button
+            id="prevYear"
+            aria-label="Previous year"
+          >◀</button>
+
+          <select
+            id="yearSelect"
+            aria-label="Release year"
+          >
             <option value="all">ALL</option>
           </select>
 
-          <button id="nextYear" aria-label="Next year">▶</button>
+          <button
+            id="nextYear"
+            aria-label="Next year"
+          >▶</button>
+
         </div>
+
       </div>
 
-      <!-- Automatic Track List -->
+      <!-- Dynamic Music Library -->
       <div id="trackList" class="track-list">
+
         <div class="empty-state">
           Awaiting transmission...
         </div>
+
       </div>
 
+      <!-- Track Counter -->
       <div id="trackCount" class="track-count"></div>
 
     </section>
 
   </main>
 
-  <!-- Bottom Music Player -->
+  <!-- Bottom Crystal Music Player -->
   <footer class="music-player">
 
+    <!-- Audio Reactive Visualizer -->
     <canvas id="visualizer"></canvas>
 
     <div class="player-panel">
 
+      <!-- Active Track Gemstone -->
       <div id="activeGem" class="active-gem"></div>
 
       <div class="player-content">
 
+        <!-- Current Track Title -->
         <div id="trackTitle" class="track-title">
           No track selected
         </div>
 
+        <!-- Playback Controls -->
         <div class="player-controls">
 
-          <button id="prevTrack" aria-label="Previous track">◀◀</button>
+          <button
+            id="prevTrack"
+            aria-label="Previous track"
+          >◀◀</button>
 
-          <button id="playPause" aria-label="Play or pause">▶</button>
+          <button
+            id="playPause"
+            aria-label="Play or pause"
+          >▶</button>
 
-          <button id="nextTrack" aria-label="Next track">▶▶</button>
+          <button
+            id="nextTrack"
+            aria-label="Next track"
+          >▶▶</button>
 
           <span id="currentTime">0:00</span>
+
           <span>/</span>
+
           <span id="duration">0:00</span>
 
         </div>
 
+        <!-- Crystal Progress Bar -->
         <input
           type="range"
           id="seekBar"
@@ -119,14 +158,21 @@
 
     </div>
 
-    <div id="playbackStatus" class="playback-status">
-      待機中
+    <!-- Playback Status -->
+    <div
+      id="playbackStatus"
+      class="playback-status"
+      aria-live="polite"
+    >
+      STANDBY
     </div>
 
   </footer>
 
+  <!-- Audio Engine -->
   <audio id="player" preload="metadata"></audio>
 
+  <!-- Music System -->
   <script src="/music.js"></script>
 
 </body>
