@@ -1,76 +1,132 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Music — Swordahl</title>
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/mobile.css" media="(max-width: 768px)">
+  <title>Chromasone — Swordahl</title>
+  <link rel="stylesheet" href="/music.css" />
 </head>
 
-<body class="music-page">
+<body class="chromasone">
 
-  <a class="back-btn" href="/index.html">← BACK</a>
+  <!-- Background -->
+  <div class="music-background"></div>
+  <div class="background-shade"></div>
+  <div class="crt-overlay"></div>
 
-  <!-- SoundCloud Link -->
- <a href="https://soundcloud.com/swordahl"
-   target="_blank"
-   class="soundcloud-link">
-  <img src="/assets/icons/soundcloud.svg" alt="SoundCloud">
-</a>
+  <!-- Header -->
+  <header class="music-header">
+    <a href="/index.html" class="site-logo">
+      CHROMASONE
+    </a>
+    <span class="japanese-logo">クロマソーン</span>
+    <div class="header-line"></div>
+  </header>
 
-  <div id="trackPopup" class="track-popup" aria-live="polite">
+  <main class="music-layout">
 
-    <div id="trackTitle" class="track-title">—</div>
+    <!-- Gem Search -->
+    <aside class="music-sidebar">
+      <div class="gem-search">
+        <span class="search-icon">⌕</span>
+        <input
+          id="trackSearch"
+          type="search"
+          placeholder="Search"
+          autocomplete="off"
+          aria-label="Search tracks"
+        />
+      </div>
+    </aside>
 
-    <div class="track-label">
-      INVENTORY • NOW PLAYING
-    </div>
+    <!-- Music Bulletin -->
+    <section class="music-bulletin">
 
-    <div class="track-bar">
-      <i id="trackBar"></i>
-    </div>
+      <div class="bulletin-header">
+        <div>
+          <h1>Music Bulletin</h1>
+          <span class="japanese-label">
+            ミュージック掲示
+          </span>
+        </div>
 
-  </div>
+        <!-- Year Selector -->
+        <div class="year-selector">
+          <button id="prevYear" aria-label="Previous year">◀</button>
 
-  <main class="music-stage" aria-label="Music">
-    <img class="music-art" src="/assets/music_page.png" alt="Music page artwork">
-    <div id="rune-layer" aria-hidden="true"></div>
+          <select id="yearSelect" aria-label="Release year">
+            <option value="all">ALL</option>
+          </select>
 
-    <button class="play-btn pb1" data-slot="0">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
+          <button id="nextYear" aria-label="Next year">▶</button>
+        </div>
+      </div>
 
-    <button class="play-btn pb2" data-slot="1">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
+      <!-- Automatic Track List -->
+      <div id="trackList" class="track-list">
+        <div class="empty-state">
+          Awaiting transmission...
+        </div>
+      </div>
 
-    <button class="play-btn pb3" data-slot="2">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
+      <div id="trackCount" class="track-count"></div>
 
-    <button class="play-btn pb4" data-slot="3">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
-
-    <button class="play-btn pb5" data-slot="4">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
-
-    <button class="play-btn pb6" data-slot="5">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
-
-    <button class="play-btn pb7" data-slot="6">
-      <img src="/assets/play_pixel.png" alt="">
-    </button>
+    </section>
 
   </main>
 
-  <audio id="slashSfx" preload="auto" src="/assets/slash8.wav"></audio>
+  <!-- Bottom Music Player -->
+  <footer class="music-player">
+
+    <canvas id="visualizer"></canvas>
+
+    <div class="player-panel">
+
+      <div id="activeGem" class="active-gem"></div>
+
+      <div class="player-content">
+
+        <div id="trackTitle" class="track-title">
+          No track selected
+        </div>
+
+        <div class="player-controls">
+
+          <button id="prevTrack" aria-label="Previous track">◀◀</button>
+
+          <button id="playPause" aria-label="Play or pause">▶</button>
+
+          <button id="nextTrack" aria-label="Next track">▶▶</button>
+
+          <span id="currentTime">0:00</span>
+          <span>/</span>
+          <span id="duration">0:00</span>
+
+        </div>
+
+        <input
+          type="range"
+          id="seekBar"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="Playback position"
+        />
+
+      </div>
+
+    </div>
+
+    <div id="playbackStatus" class="playback-status">
+      待機中
+    </div>
+
+  </footer>
+
   <audio id="player" preload="metadata"></audio>
 
-  <script src="/script.js"></script>
   <script src="/music.js"></script>
 
 </body>
