@@ -89,7 +89,7 @@ function parseM3U(text) {
       filename.replace(/\.(mp3|wav|ogg|m4a)$/i, "");
 
     const yearMatch = filename.match(
-      /(?:^|[\s_\-([])((?:19|20)\d{2})(?=$|[\s_\-)\].])/
+      /(?:^|[^0-9])((?:19|20)\d{2})(?!\d)/
     );
 
     tracks.push({
