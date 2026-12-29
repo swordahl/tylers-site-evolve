@@ -219,7 +219,7 @@ function renderShop() {
         const article = document.createElement("article");
         article.className = "shop-item";
 
-        const sold = item.state !== "available";
+        const unavailable = item.state !== "available";
         const status = {held: "RESERVED", sold: "SOLD"}[item.state] || "UNAVAILABLE";
 
         const price = Number(item.price || 0);
@@ -248,7 +248,7 @@ function renderShop() {
                 type="button">
 
                 ${
-                    sold
+                    unavailable
                         ? status
                         : `$${price.toLocaleString("en-US")}`
                 }
@@ -265,14 +265,14 @@ function renderShop() {
         /* SOLD OUT */
         /* ============================= */
 
-        if (sold || !price) {
+        if (unavailable || !price) {
 
             button.disabled = true;
 
             button.style.opacity = ".45";
             button.style.cursor = "not-allowed";
 
-            image.style.filter = "grayscale(1)";
+            if (item.state === "sold" || !price) image.style.filter = "grayscale(1)";
 
         }
 

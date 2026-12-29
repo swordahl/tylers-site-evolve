@@ -57,8 +57,9 @@ test('storefront displays inventory and sends only the item ID to checkout', asy
     getElementById() { return list },
     createElement() {
       const button = { style: {} }
-      return { button, querySelector(sel) {
-        return sel === '.acquire-button' ? button : { style: {} }
+      const image = { style: {} }
+      return { button, image, querySelector(sel) {
+        return sel === '.acquire-button' ? button : image
       } }
     }
   }
@@ -82,6 +83,8 @@ test('storefront displays inventory and sends only the item ID to checkout', asy
   assert.match(cards[2].innerHTML, /SOLD/)
   assert.match(cards[3].innerHTML, /UNAVAILABLE/)
   assert.ok(cards.slice(1).every(card => card.button.disabled))
+  assert.deepEqual(cards.map(card => card.image.style.filter),
+    [undefined, undefined, 'grayscale(1)', undefined])
   cards[0].button.onclick()
   await new Promise(resolve => setImmediate(resolve))
   assert.deepEqual(submitted, { id: 'available' })
