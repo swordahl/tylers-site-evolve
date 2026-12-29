@@ -418,12 +418,12 @@ document.getElementById("nextTrack")
 
 player.addEventListener("play", () => {
   playPause.textContent = "Ⅱ";
-  playbackStatus.textContent = "再生中 ▶";
+  playbackStatus.textContent = "PLAYING";
 });
 
 player.addEventListener("pause", () => {
   playPause.textContent = "▶";
-  playbackStatus.textContent = "一時停止";
+  playbackStatus.textContent = "PAUSED";
 });
 
 player.addEventListener("ended", () => {
