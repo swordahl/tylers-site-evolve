@@ -2,6 +2,11 @@
   "name": "swordahl-site",
   "version": "1.0.0",
   "dependencies": {
-    "stripe": "^14.0.0"
+    "stripe": "^14.0.0",
+    "@netlify/blobs": "^10.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/checkout.test.js tests/integration.test.js"
   }
 }

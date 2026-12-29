@@ -37,23 +37,39 @@ loadLayout();
 
 let relics = [];
 
+const endpoint = "/.netlify/functions/create-checkout";
+let loading = false;
 async function loadShop() {
+    if (loading) return;
+    loading = true;
     try {
-        const res = await fetch("/content/shop/index.json");
+        const res = await fetch(endpoint, {cache: "no-store"});
+        if (!res.ok) throw new Error("Inventory unavailable");
         const data = await res.json();
 
-        if (!data.items || data.items.length === 0) return;
+        if (!Array.isArray(data.items)) throw new Error("Invalid inventory");
+        if (relics.length && JSON.stringify(data.items) === JSON.stringify(relics)) return;
 
         relics = data.items;
 
         renderShop();
 
     } catch (e) {
-        console.log("shop load failed");
+        relics = [];
+        document.getElementById("shopList").textContent = "Shop temporarily unavailable. Retrying…";
+    } finally {
+        loading = false;
     }
 }
 
 loadShop();
+window.addEventListener("pageshow", loadShop);
+setInterval(() => { if (!document.hidden) loadShop(); }, 30000);
+if (params.has("returned")) {
+    const note = document.createElement("p");
+    note.textContent = "Inventory updates after Stripe confirms payment. Check your email for your receipt.";
+    document.getElementById("shopList").before(note);
+}
 
 
 /* ============================= */
@@ -161,28 +177,27 @@ document.addEventListener("keydown", (e) => {
 /* STRIPE CHECKOUT */
 /* ============================= */
 
-async function buyRelic(name, price, index) {
+async function buyRelic(id, button) {
+    button.disabled = true;
     try {
-        const res = await fetch("/.netlify/functions/create-checkout", {
+        const res = await fetch(endpoint, {
             method: "POST",
-            body: JSON.stringify({
-                name,
-                price
-            }),
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({id})
         });
-
-        const data = await res.json();
-
-        if (data.url) {
-            window.location.href = data.url;
-        } else {
-            alert("Checkout failed");
-            console.error(data);
+        if (res.status === 409) {
+            alert("This piece is already reserved or sold.");
+            return;
         }
-
-    } catch (err) {
-        console.error(err);
-        alert("Error connecting to checkout");
+        if (!res.ok) throw new Error();
+        const {url} = await res.json();
+        if (!url) throw new Error();
+        window.location.assign(url);
+    } catch {
+        alert("Checkout is unavailable. Please try again later.");
+    } finally {
+        button.disabled = false;
+        loadShop();
     }
 }
 
@@ -204,7 +219,8 @@ function renderShop() {
         const article = document.createElement("article");
         article.className = "shop-item";
 
-        const sold = item.sold === true;
+        const unavailable = item.state !== "available";
+        const status = {held: "RESERVED", sold: "SOLD"}[item.state] || "UNAVAILABLE";
 
         const price = Number(item.price || 0);
 
@@ -232,8 +248,8 @@ function renderShop() {
                 type="button">
 
                 ${
-                    sold
-                        ? "SOLD"
+                    unavailable
+                        ? status
                         : `$${price.toLocaleString("en-US")}`
                 }
 
@@ -249,14 +265,13 @@ function renderShop() {
         /* SOLD OUT */
         /* ============================= */
 
-        if (sold || !price) {
+        if (unavailable || !price) {
 
             button.disabled = true;
 
-            button.style.opacity = ".45";
+            button.style.opacity = item.state === "sold" ? "1" : ".45";
             button.style.cursor = "not-allowed";
 
-            image.style.filter = "grayscale(1)";
 
         }
 
@@ -269,11 +284,7 @@ function renderShop() {
 
             button.onclick = () => {
 
-                buyRelic(
-                    item.name,
-                    Math.round(price * 100),
-                    index
-                );
+                buyRelic(item.id, button);
 
             };
 
