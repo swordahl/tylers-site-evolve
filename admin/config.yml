@@ -93,5 +93,8 @@ collections:
               - { label: "Stats", name: "stats", widget: "text" }
               - { label: "Description", name: "desc", widget: "text" }
               - { label: "Price (USD)", name: "price", widget: "number" }
-              - { label: "Checkout Link (Stripe)", name: "stripe", widget: "string", required: false }
+              - { label: "Permanent unique ID (never reuse)", name: "id", widget: "string", pattern: ['^[a-z0-9-]{1,64}
+
+, 'Use lowercase letters, numbers and hyphens'] }
+              - { label: "Manually sold", name: "sold", widget: "boolean", default: false, required: false }
 
