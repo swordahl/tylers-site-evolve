@@ -269,10 +269,9 @@ function renderShop() {
 
             button.disabled = true;
 
-            button.style.opacity = ".45";
+            button.style.opacity = item.state === "sold" ? "1" : ".45";
             button.style.cursor = "not-allowed";
 
-            if (item.state === "sold" || !price) image.style.filter = "grayscale(1)";
 
         }
 

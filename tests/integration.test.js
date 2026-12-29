@@ -84,7 +84,8 @@ test('storefront displays inventory and sends only the item ID to checkout', asy
   assert.match(cards[3].innerHTML, /UNAVAILABLE/)
   assert.ok(cards.slice(1).every(card => card.button.disabled))
   assert.deepEqual(cards.map(card => card.image.style.filter),
-    [undefined, undefined, 'grayscale(1)', undefined])
+    [undefined, undefined, undefined, undefined])
+  assert.equal(cards[2].button.style.opacity, '1')
   cards[0].button.onclick()
   await new Promise(resolve => setImmediate(resolve))
   assert.deepEqual(submitted, { id: 'available' })
