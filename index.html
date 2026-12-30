@@ -6,10 +6,12 @@
 <title>Swordahl — Landing</title>
 
 <link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
 
 <!-- MOBILE ONLY (REAL PHONE WIDTH) -->
 <link rel="stylesheet" href="mobile.css" media="(max-width: 600px)">
 
+  <link rel="stylesheet" href="crystal-buttons.css?v=2">
 </head>
 
 <body>
@@ -24,26 +26,75 @@
   </picture>
 
   <a class="label label-shop" href="shop.html">
-    <img src="assets/shop.png">
+    <img src="assets/shop.png" alt="Shop">
     <span class="runes"></span>
   </a>
 
   <a class="label label-lore" href="lore.html">
-    <img src="assets/lore.png">
+    <img src="assets/lore.png" alt="Lore">
     <span class="runes"></span>
   </a>
 
   <a class="label label-music" href="music.html">
-    <img src="assets/music.png">
+    <img src="assets/music.png" alt="Music">
     <span class="runes"></span>
   </a>
 
-  <a class="zone zone-shop" href="shop.html"></a>
-  <a class="zone zone-lore" href="lore.html"></a>
-  <a class="zone zone-music" href="music.html"></a>
+  <a class="zone zone-shop" aria-hidden="true" tabindex="-1" href="shop.html"></a>
+  <a class="zone zone-lore" aria-hidden="true" tabindex="-1" href="lore.html"></a>
+  <a class="zone zone-music" aria-hidden="true" tabindex="-1" href="music.html"></a>
 
+  <section class="verr-tv" aria-label="VERR 24/7" hidden>
+    <div class="verr-tv-title">VERR 24/7</div>
+    <video class="verr-screen" muted playsinline preload="none" aria-label="VERR 24/7 video"></video>
+    <button class="verr-sound" type="button" aria-pressed="false" aria-label="Enable VERR 24/7 sound">SOUND OFF</button>
+  </section>
 </main>
 
+<script>
+(() => {
+  const tv = document.querySelector('.verr-tv');
+  const player = tv.querySelector('video');
+  const sound = tv.querySelector('.verr-sound');
+  const desktop = window.matchMedia('(min-width: 601px) and (hover: hover) and (pointer: fine)');
+  // Local preview sources only; replace with the complete hosted collection.
+  const videos = ['assets/verr-preview-1.mp4', 'assets/verr-preview-2.mp4'];
+  let index = 0;
+  function updateSound() {
+    const enabled = !player.muted;
+    sound.textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
+    sound.setAttribute('aria-pressed', String(enabled));
+    sound.setAttribute('aria-label', enabled ? 'Mute VERR 24/7 sound' : 'Enable VERR 24/7 sound');
+  }
+  sound.addEventListener('click', () => {
+    player.muted = !player.muted;
+    updateSound();
+    if (!player.muted) player.play().catch(() => {});
+  });
+  function playCurrent() {
+    player.src = videos[index];
+    player.play().catch(() => {});
+  }
+  player.addEventListener('ended', () => {
+    index = (index + 1) % videos.length;
+    if (desktop.matches) playCurrent();
+  });
+  function syncTV() {
+    tv.hidden = !desktop.matches;
+    if (desktop.matches) {
+      if (!player.hasAttribute('src')) playCurrent();
+    } else {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      player.muted = true;
+      updateSound();
+    }
+  }
+  syncTV();
+  desktop.addEventListener('change', syncTV);
+})();
+</script>
 <script src="script.js"></script>
 
 <!-- NETLIFY IDENTITY WIDGET -->

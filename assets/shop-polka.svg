@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges"><rect width="64" height="64" fill="black"/><defs><path id="dot" d="M5 0H11V1H13V2H14V4H15V10H14V12H13V13H11V14H5V13H3V12H2V10H1V4H2V2H3V1H5Z"/></defs><g fill="white"><use href="#dot" x="8" y="8"/><use href="#dot" x="40" y="40"/></g></svg>

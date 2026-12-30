@@ -614,3 +614,15 @@ MOBILE
         max-width: 100% !important;
     }
 }
+
+/* Low-res black-and-white polka dots for the archive */
+body.shop-page { background: #000 url("assets/shop-polka.svg") repeat; color: #fff; }
+.shop-page .archive-title { color: #fff; background: #000; padding: 8px 10px; }
+.shop-page .archive-title span { color: #fff; }
+.shop-page .brand-logo { filter: drop-shadow(0 0 4px #000) drop-shadow(0 0 4px #000); }
+.shop-page .shop-title, .shop-page .shop-stats, .shop-page .shop-description { color: #fff; background: #000; box-shadow: 0 0 0 8px #000; }
+.shop-page { background-attachment: local; }
+html.shop-root { background: #000 url("assets/shop-polka.svg") repeat; }
+
+/* Gilded royal frame around each product image */
+.shop-page .shop-image { box-sizing: border-box; border: clamp(16px, 3vw, 28px) solid transparent; border-image: url("assets/royal-frame.svg") 28 stretch; background: #241a20; }

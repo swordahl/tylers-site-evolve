@@ -2,6 +2,7 @@
   "name": "swordahl-site",
   "version": "1.0.0",
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
     "stripe": "^14.0.0"
   }
 }

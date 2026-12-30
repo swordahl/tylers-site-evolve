@@ -1,0 +1,14 @@
+.community-scroll{position:relative; margin:12px auto 14px; max-width:250px; color:#34241b; background:linear-gradient(90deg,#bd9b69 0%,#ead5aa 6%,#f7e7bf 46%,#e6c998 94%,#aa8051 100%); border:1px solid #88613d; border-radius:8px 8px 5px 5px; box-shadow:0 6px 14px #0009, inset 0 0 14px #805b3270; padding:14px 16px 12px; font:13px/1.35 Georgia,serif}
+.community-scroll:before,.community-scroll:after{content:"";display:block;height:7px;border-radius:50%;background:linear-gradient(#f5e4bd,#9f7549);box-shadow:0 1px 3px #4c2d1c;position:absolute;left:-6px;right:-6px}
+.community-scroll:before{top:-4px}.community-scroll:after{bottom:-4px}
+.community-heading{text-align:center;margin:0 0 3px;font-size:16px;letter-spacing:.04em;color:#432c1b}
+.community-subtitle{text-align:center;margin:0 0 8px;font-style:italic;font-size:11px}
+.community-preview-badge{display:block;text-align:center;font:10px/1.25 sans-serif;color:#624a37;margin-bottom:8px}
+.community-list{max-height:90px;overflow:auto;border-top:1px solid #a3815a;border-bottom:1px solid #a3815a;padding:6px 1px;margin-bottom:8px}
+.community-empty{margin:0;font-style:italic;text-align:center;color:#6d533c}
+.community-note{margin:0 0 8px;overflow-wrap:anywhere}.community-note strong{display:block;color:#56361e}.community-note p{margin:2px 0;white-space:pre-wrap}.community-note time{font-size:10px;color:#765b45}
+.community-form label{display:block;font-weight:bold;font-size:11px;margin:5px 0 2px}.community-form input,.community-form textarea{box-sizing:border-box;width:100%;border:1px solid #9d7b55;border-radius:3px;background:#fff8e7;color:#302015;padding:5px 6px;font:12px Georgia,serif}.community-form textarea{resize:vertical;min-height:44px}
+.community-form button{display:block;margin:7px auto 0;border:1px solid #69492f;border-radius:4px;padding:5px 12px;color:#f8eacb;background:#4b3023;font:12px Georgia,serif;cursor:pointer}.community-form button:hover{background:#6a4832}.community-form :focus-visible{outline:2px solid #5c3382;outline-offset:2px}
+.community-quill{position:absolute;right:-15px;top:7px;width:34px;height:61px;pointer-events:none;transform:rotate(22deg);filter:drop-shadow(1px 2px 2px #0008)}
+.community-ink{position:absolute;left:-12px;top:30px;width:29px;height:29px;pointer-events:none;filter:drop-shadow(1px 2px 2px #0009)}
+.community-note button{border:0;background:transparent;color:#5b361e;text-decoration:underline;padding:0;cursor:pointer;font:11px Georgia,serif}.community-reply{padding-left:8px;border-left:1px solid #a3815a}.community-replying{display:block;font-size:10px;font-style:italic}

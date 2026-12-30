@@ -1,0 +1,108 @@
+/* Faceted, stepped crystal controls for Swordahl. */
+:root {
+  --crystal-face: linear-gradient(115deg, transparent 25%, rgba(174,255,255,.25) 32%, rgba(255,255,255,.8) 34%, rgba(255,153,244,.3) 37%, transparent 44%), linear-gradient(145deg, rgba(158,234,255,.4) 0 16%, transparent 16% 52%, rgba(243,128,255,.25) 52% 72%, transparent 72%), linear-gradient(25deg, #120e2d 0 28%, #39245d 28% 52%, #172a4a 52% 74%, #21143f 74% 100%);
+}
+body :is(.back-btn, .lore-prev, .lore-next, .lore-modal-close, .lore-latest-legendary, .back-link, .acquire-button, .year-selector button, .player-controls button, .year-selector select, #galleryClose, #galleryPrev, #galleryNext) {
+  background: var(--crystal-face);
+  background-size: 260% 100%, 100% 100%, 100% 100%;
+  background-position: 180% 0, center, center;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  border: 2px solid #addbff;
+  border-radius: 0;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 8px) calc(100% - 3px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 3px 6px, 3px 3px, 8px 3px);
+  color: #fff;
+  text-shadow: 1px 1px 0 #150d35, 0 0 8px #c1a5ff;
+  box-shadow: inset 0 2px 0 #fff9, inset 0 -3px 0 #301b68, inset 3px 0 0 #92edff66;
+  animation: none;
+}
+@keyframes crystal-glint {
+  0%, 18% { background-position: 180% 0, center, center; }
+  65%, 100% { background-position: -80% 0, center, center; }
+}
+body :is(.back-btn, .lore-prev, .lore-next, .lore-modal-close, .lore-latest-legendary, .back-link, .acquire-button, .year-selector button, .player-controls button, .year-selector select, #galleryClose, #galleryPrev, #galleryNext):is(:hover, :focus-visible) {
+  border-color: #fff;
+  animation: crystal-glint 800ms steps(6, end) 1;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 #b855d0, inset 3px 0 0 #aaffff;
+}
+body :is(.year-selector button, .player-controls button) { padding: 3px 7px; min-width: 35px; line-height: 1; }
+body :is(#galleryClose, #galleryPrev, #galleryNext) { background: var(--crystal-face) !important; border: 2px solid #addbff !important; padding: 4px 10px; }
+body :is(.lore-latest-legendary, .acquire-button)::before { display: none; }
+body :is(.lore-video-tile) { border: 2px solid #addbff; box-shadow: 0 0 8px #a67aff88; }
+body :is(button:disabled, button[disabled]) { filter: grayscale(.7); animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  body :is(.back-btn, .lore-prev, .lore-next, .lore-modal-close, .lore-latest-legendary, .back-link, .acquire-button, .year-selector button, .player-controls button, .year-selector select, #galleryClose, #galleryPrev, #galleryNext) { animation: none; }
+}
+body .lore-next { left: auto; width: 42px; }
+body .lore-prev { width: 42px; }
+/* Clear hit area for the shop return link and brighter menu gems. */
+body .back-link { display: inline-block; padding: 8px 14px; line-height: 1.2; }
+body .youtube-link {
+  background: var(--crystal-face); background-size: 260% 100%, 100% 100%, 100% 100%;
+  border: 2px solid #addbff; border-radius: 0; box-sizing: border-box;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  animation: none;
+}
+body .youtube-link:is(:hover, :focus-visible) { animation: crystal-glint 800ms steps(6, end) 1; }
+@media (prefers-reduced-motion: reduce) { body .youtube-link { animation: none; } }
+/* Homepage lettering responds to activation without added markers. */
+.stage .label.is-impact img { animation: letter-impact 380ms steps(7, end) both; }
+@keyframes letter-impact { 0% { scale: 1; } 20% { scale: .88; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #70eaff); } 45% { scale: 1.15; filter: brightness(0) invert(1) drop-shadow(0 0 8px #fff) drop-shadow(0 0 24px #e581ff); } 72% { scale: .96; filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 25px #6ce8ff); } 100% { scale: 1.04; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 15px #b77aff); } }
+@media (prefers-reduced-motion: reduce) { .stage .label.is-impact img { animation: none; } }
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+.stage::after { content: ""; position: absolute; inset: 0; background: url("assets/book-flow.svg") center / contain no-repeat; pointer-events: none; }
+}
+/* VERR 24/7: desktop only */
+.verr-tv {
+  --art-w: min(100vw, 177.932vh);
+  --art-h: min(100vh, 56.201vw);
+  position: absolute;
+  z-index: 20;
+  left: calc(50% - var(--art-w) / 2 + var(--art-w) * .205);
+  top: calc(50% - var(--art-h) / 2 + var(--art-h) * .045);
+  width: clamp(220px, 21vw, 280px);
+  box-sizing: border-box;
+  padding: 4px;
+  background: #110a1e;
+  border: 2px solid #e4d8ff;
+  box-shadow: 0 0 0 2px #1b1523, 0 0 12px #b3a6ec88;
+}
+.verr-tv[hidden] { display: none; }
+.verr-tv-title {
+  color: #fff;
+  font: bold 12px/1.5 'MedievalSharp', serif;
+  letter-spacing: .1em;
+  text-align: center;
+}
+.verr-tv video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; pointer-events: none; border: 0; background: #000; }
+.verr-tv .verr-sound {
+  position: absolute; top: calc(100% + 5px); left: 14px;
+  padding: 4px 8px; border: 2px solid #e4d8ff; border-radius: 0;
+  background: #110a1e; color: #fff; box-shadow: 0 0 0 2px #1b1523, 0 0 8px #b3a6ec88;
+  font: bold 11px/1.1 monospace; letter-spacing: .05em; cursor: pointer;
+}
+.verr-tv .verr-sound:hover, .verr-tv .verr-sound:focus-visible { color: #fff; border-color: #c5faff; outline: 2px solid #c5faff; outline-offset: 2px; }
+/* Desktop landing overlays follow the contained artwork, not the viewport. */
+@media (min-width: 601px) {
+  .stage {
+    --landing-w: min(100vw, 177.932vh);
+    --landing-h: min(100vh, 56.201vw);
+    --landing-left: calc((100vw - var(--landing-w)) / 2);
+    --landing-top: calc((100vh - var(--landing-h)) / 2);
+  }
+  .stage .label img { width: calc(var(--landing-w) * .14); min-width: 0; max-width: none; }
+  .stage .label-shop { left: calc(var(--landing-left) + var(--landing-w) * .14); top: calc(var(--landing-top) + var(--landing-h) * .22); }
+  .stage .label-lore { left: calc(var(--landing-left) + var(--landing-w) * .50); top: calc(var(--landing-top) + var(--landing-h) * .26); }
+  .stage .label-music { left: calc(var(--landing-left) + var(--landing-w) * .72); top: calc(var(--landing-top) + var(--landing-h) * .18); }
+  .stage .zone-shop { left: calc(var(--landing-left) + var(--landing-w) * .02); top: calc(var(--landing-top) + var(--landing-h) * .28); width: calc(var(--landing-w) * .28); height: calc(var(--landing-h) * .62); }
+  .stage .zone-lore { left: calc(var(--landing-left) + var(--landing-w) * .28); top: calc(var(--landing-top) + var(--landing-h) * .20); width: calc(var(--landing-w) * .38); height: calc(var(--landing-h) * .78); }
+  .stage .zone-music { left: calc(var(--landing-left) + var(--landing-w) * .66); top: calc(var(--landing-top) + var(--landing-h) * .20); width: calc(var(--landing-w) * .32); height: calc(var(--landing-h) * .78); }
+  .verr-tv { width: calc(var(--art-w) * .192); }
+  .verr-tv-title { font-size: clamp(9px, calc(var(--art-w) * .00822), 12px); }
+  .verr-tv .verr-sound { left: 7%; font-size: clamp(9px, calc(var(--art-w) * .00754), 11px); }
+}
+/* Armored, gem-set surround for the desktop VERR player. The center stays clear. */
+.verr-tv { border: 0; background: #0b0b12; box-shadow: 0 3px 14px #000b; }
+.verr-tv::before { content: ""; position: absolute; inset: -12% -10%; background: url("assets/verr-armor.svg") center / 100% 100% no-repeat; pointer-events: none; z-index: 2; }
+.verr-tv .verr-sound { top: calc(112% + 5px); z-index: 3; background: #191820; border-color: #8d7874; box-shadow: 0 1px 4px #000b; }
+@media (prefers-reduced-motion: reduce) { body :is(.back-btn, .lore-prev, .lore-next, .lore-modal-close, .lore-latest-legendary, .back-link, .acquire-button, .year-selector button, .player-controls button, .year-selector select, #galleryClose, #galleryPrev, #galleryNext, .youtube-link) { animation: none !important; } }

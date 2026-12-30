@@ -77,3 +77,23 @@ setInterval(()=>{
   if(!hoverHot) return;
   spawnRuneBurst(lastX, lastY);
 }, 110);
+// Local homepage letter feedback: preserve normal modified-click behavior.
+(() => {
+  const stage = document.querySelector("main.stage");
+  if (!stage || !stage.querySelector(".label-shop")) return;
+  let pending = false;
+  stage.querySelectorAll("a.label, a.zone").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      const name = ["shop", "lore", "music"].find(n => link.classList.contains("label-" + n) || link.classList.contains("zone-" + n));
+      const label = name && stage.querySelector(".label-" + name);
+      if (!label || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      event.preventDefault();
+      if (pending) return;
+      pending = true;
+      label.classList.add("is-impact");
+      window.setTimeout(() => window.location.assign(link.href), 380);
+    });
+  });
+  window.addEventListener("pageshow", () => { pending = false; stage.querySelectorAll(".is-impact").forEach(label => label.classList.remove("is-impact")); });
+})();

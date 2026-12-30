@@ -93,6 +93,12 @@ function render(){
     elLeft.style.display = "block";
   }
 
+  if(page.pg === 1 && (!isMobile() || state.mobileSide === 0) && window.mountCommunityLive){
+    const title = elLeft.querySelector(".lore-text");
+    if(title){ title.style.whiteSpace = "normal"; title.style.textAlign = "center"; }
+    window.mountCommunityLive(elLeft);
+  }
+
   if(!elLeft.children.length){
     elLeft.appendChild(placeholder());
   }
@@ -121,7 +127,7 @@ function renderBlock(b){
 
   if(text){
     const p = document.createElement("div");
-    p.className = "lore-text";
+    p.className = text.trim().length > 180 ? "lore-text lore-prose" : "lore-text";
     p.innerHTML = linkify(text);
     wrap.appendChild(p);
   }
@@ -293,4 +299,24 @@ modal.addEventListener("click", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
+});
+
+/* Rebuild the spread only when the layout changes, keeping an open message draft. */
+
+window.matchMedia("(max-width: 768px)").addEventListener("change", (event) => {
+
+  if (!state.pages.length) return;
+
+  const community = elLeft.querySelector(".community-scroll");
+
+  if (community) community.remove();
+
+  if (event.matches) state.mobileSide = 0;
+
+  render();
+
+  const replacement = elLeft.querySelector(".community-scroll");
+
+  if (community && replacement) replacement.replaceWith(community);
+
 });

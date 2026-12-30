@@ -8,6 +8,8 @@
   <title>Archived Music — Swordahl</title>
 
   <link rel="stylesheet" href="/music.css" />
+  <link rel="stylesheet" href="crystal-buttons.css?v=2">
+<link rel="stylesheet" href="/music-pull.css">
 </head>
 
 <body class="chromasone">
@@ -173,7 +175,34 @@
   <audio id="player" preload="metadata"></audio>
 
   <!-- Music System -->
-  <script src="/music.js"></script>
+  <div class="eye-pull">
+  <button type="button" class="eye-gem" id="eyeGem" aria-label="Open random song pull" aria-controls="pullPanel" aria-expanded="false">
+    <svg viewBox="0 0 40 52" aria-hidden="true">
+      <defs><linearGradient id="eyeCrystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#effff2"/><stop offset=".25" stop-color="#7affaa"/><stop offset=".65" stop-color="#088d45"/><stop offset="1" stop-color="#002e17"/></linearGradient></defs>
+      <path d="M20 1 L37 17 L32 37 L20 51 L8 37 L3 17 Z" fill="url(#eyeCrystal)" stroke="#d6ffdf" stroke-width="1.5"/>
+      <path d="M20 1 L14 19 L20 51 L26 19 Z" fill="#b7ffd0" opacity=".42"/>
+      <path d="M3 17 L14 19 L8 37 M37 17 L26 19 L32 37 M14 19 L26 19" fill="none" stroke="#eaffef" stroke-opacity=".8"/>
+      <path d="M12 11 L16 7 M11 14 L13 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pull-panel" id="pullPanel" hidden>
+    <button type="button" class="pull-close" id="closePull" aria-label="Close random song pull">×</button>
+    <button type="button" class="pull-action" id="pullSong" aria-label="Draw a song">
+      <svg class="rune-art" viewBox="0 0 160 160" aria-hidden="true">
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#8fffd3" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="58" fill="none" stroke="#71eac0" stroke-width="1" stroke-dasharray="3 6"/>
+        <path d="M80 4 L87 18 L80 26 L73 18 Z M156 80 L142 87 L134 80 L142 73 Z M80 156 L73 142 L80 134 L87 142 Z M4 80 L18 73 L26 80 L18 87 Z" fill="none" stroke="#c7ffee" stroke-width="1.5"/>
+        <path d="M39 39 L45 51 L53 44 M121 39 L115 51 L107 44 M39 121 L45 109 L53 116 M121 121 L115 109 L107 116" fill="none" stroke="#a6ffdf" stroke-width="2"/>
+        <path d="M51 80 L57 74 L57 86 Z M109 80 L103 74 L103 86 Z" fill="#d5fff4"/>
+      </svg>
+      <svg viewBox="0 0 36 44" aria-hidden="true" style="position:relative;z-index:1;width:34px;height:42px;filter:drop-shadow(0 0 5px #85ffc4)"><path d="M18 2 L18 42 M18 3 L30 15 L18 23 L7 14 M18 23 L30 32 L18 41 L7 32" fill="none" stroke="#d5fff0" stroke-width="2"/></svg><span class="rune-sparks" aria-hidden="true"></span>
+    </button>
+    <p class="pull-status" id="pullStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="/music.js"></script>
+<script src="/music-pull.js"></script>
 
 </body>
 </html>

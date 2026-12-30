@@ -1,0 +1,88 @@
+/* Lore text sits in the existing dark book art, like warm manuscript ink. */
+.lore-left .lore-text, .lore-right .lore-text {
+  color: #f3e3c6;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.58;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 2px #0a050a;
+  overflow-wrap: anywhere;
+}
+.lore-text.lore-prose::first-letter {
+  float: left;
+  text-transform: uppercase;
+  color: #e9bd83;
+  font-size: 3.1em;
+  line-height: .8;
+  padding: .08em .12em 0 0;
+}
+.lore-text a { color: #ffd89c; text-decoration-color: #ac825b; }
+.lore-caption {
+  color: #d6c09f;
+  font-family: Palatino, Georgia, serif;
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 1;
+}
+
+/* Keep desktop page content aligned and scaled with the contained book art. */
+
+@media (min-width: 769px) {
+
+  .lore-stage { --book-width: min(100vw, 177.932vh); }
+
+  body.lore-page .lore-left, body.lore-page .lore-right {
+
+    top: calc(50% - var(--book-width) * 0.168604);
+
+    width: calc(var(--book-width) * 0.24);
+
+    height: calc(var(--book-width) * 0.309106);
+
+    padding: calc(var(--book-width) * 0.02) calc(var(--book-width) * 0.023636);
+
+  }
+
+  body.lore-page .lore-left { left: calc(50% - var(--book-width) * 0.30); }
+
+  body.lore-page .lore-right { left: calc(50% + var(--book-width) * 0.06); }
+
+  body.lore-page .lore-left > *, body.lore-page .lore-right > * {
+
+    zoom: calc(var(--book-width) / 1400px);
+
+  }
+
+}
+
+/* Fit the single mobile page inside the contained portrait art. */
+
+@media (max-width: 768px) {
+
+  .lore-stage {
+
+    --mobile-book-width: min(100vw, 56.26vh);
+
+    --mobile-book-height: min(100vh, 177.744vw);
+
+  }
+
+  body.lore-page .lore-art { inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+
+  body.lore-page .lore-left {
+
+    left: calc(50% - var(--mobile-book-width) * 0.35);
+
+    top: calc(50% - var(--mobile-book-height) * 0.30);
+
+    width: calc(var(--mobile-book-width) * 0.70);
+
+    height: calc(var(--mobile-book-height) * 0.55);
+
+    padding: calc(var(--mobile-book-width) * 0.025);
+
+  }
+
+  body.lore-page .lore-left > * { zoom: clamp(0.7, calc(var(--mobile-book-width) / 420px), 1); }
+
+}

@@ -695,3 +695,9 @@ body{
 .lore-secret:hover { filter:brightness(1.25) drop-shadow(0 0 7px #e4a7ff); }
 .lore-secret:focus-visible { outline:2px solid #c6a5ff; outline-offset:2px; }
 @media (max-width:768px), (hover:none), (pointer:coarse) { .lore-secret-map { display:none; } }
+/* Keep the page turns aligned with the contained desktop book artwork. */
+@media (min-width: 769px) {
+  body.lore-page .lore-prev, body.lore-page .lore-next { top: calc(50% + min(24.5vw, 43.59vh)); bottom: auto; height: 32px; transform: translate(-50%, -50%); }
+  body.lore-page .lore-prev { left: calc(50% - min(26.3vw, 46.80vh)); right: auto; }
+  body.lore-page .lore-next { left: calc(50% + min(21.3vw, 37.90vh)); right: auto; }
+}
