@@ -687,3 +687,11 @@ body{
 #loreModal.open {
   display: flex;
 }
+
+/* Gem entrance follows the contained desktop artwork. */
+.lore-secret-map { position:absolute; left:50%; top:50%; width:min(100vw, 177.932vh); aspect-ratio:2048 / 1151; transform:translate(-50%, -50%); z-index:10; pointer-events:none; }
+.lore-secret { position:absolute; left:90%; top:8%; width:2.4%; height:4.3%; transform:translate(-50%, -50%); display:block; pointer-events:auto; cursor:pointer; filter:drop-shadow(0 0 4px #b45bea); transition:filter .2s; }
+.lore-secret img { display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.lore-secret:hover { filter:brightness(1.25) drop-shadow(0 0 7px #e4a7ff); }
+.lore-secret:focus-visible { outline:2px solid #c6a5ff; outline-offset:2px; }
+@media (max-width:768px), (hover:none), (pointer:coarse) { .lore-secret-map { display:none; } }

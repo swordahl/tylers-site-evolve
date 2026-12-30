@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Sentia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sparkle Fade-In -->
+  <div id="sparkle-overlay"></div>
+
+  <!-- Always-on Big Cursor + Trail -->
+  <div id="big-cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- Full Background -->
+  <img src="assets/images/background.jpg" id="background" draggable="false" alt="background" />
+
+  <!-- Runic Clickable Zone (top left, intro only) -->
+  <div id="rune-zone">
+    <div id="rune-anim"></div>
+  </div>
+
+  <!-- Quest Scroll Popup -->
+  <div id="scroll-popup">
+    <img src="assets/images/scroll.png" id="scroll-img" draggable="false" />
+    <div id="scroll-type"></div>
+  </div>
+
+  <!-- Magical (V) Prompt -->
+  <div id="press-v">(V)</div>
+
+  <!-- Green Flash -->
+  <div id="green-flash"></div>
+
+  <!-- Cinematic Video -->
+  <video id="cinema" playsinline preload="auto"></video>
+  <div id="cinema-text"></div>
+
+  <!-- Shop Popup -->
+  <div id="shop-popup">
+    <div id="shop-border">
+      <div id="shop-runes"></div>
+      <img src="assets/images/border1.jpg" id="shirt-img" draggable="false" />
+      <div id="shop-instructions">Press (V) to change color.<br>Press (P) to Pre-order.</div>
+      <input type="tel" id="phone-input" placeholder="Enter Phone Number" maxlength="18" />
+      <button id="phone-submit">Submit</button>
+    </div>
+  </div>
+
+  <!-- Await Scroll Blackout -->
+  <div id="blackout">
+    <div id="await-scroll">await scroll</div>
+  </div>
+
+  <!-- Audio Element (for SFX/BGM) -->
+  <audio id="sfx"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
